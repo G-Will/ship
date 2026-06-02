@@ -1,6 +1,10 @@
 ---
 name: ship
-description: "Orchestrates the full product lifecycle across 5 phases (requirements, design, build, test, deploy) with state persistence and runtime tool detection. Use when users ask 从0到上线/全流程/做新产品/ship end-to-end/launch a new product/start a new project from scratch. Not for single-phase work — use think/design/check/hunt directly for that."
+description: "Orchestrates the full product lifecycle across 6 phases (requirements, design, build, test, deploy, wrap-up) with state persistence and runtime tool detection. Use when users ask 从0到上线/全流程/做新产品/ship end-to-end/launch a new product/start a new project from scratch. Not for single-phase work — use think/design/check/hunt directly for that."
+license: MIT
+metadata:
+  author: G-Will
+  version: "0.1.0"
 when_to_use: "从0到上线, 全流程, 启动新项目, 做一个新产品, ship end-to-end, launch a product, new feature lifecycle, 从需求到上线, 完整流程, take it from idea to production"
 dispatch_intent: "Multi-phase product lifecycle, requirements to deploy orchestration, full pipeline runner, end-to-end ship"
 ---
