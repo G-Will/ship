@@ -21,7 +21,7 @@ The orchestrator writes this file at the project root on every ship skill entry.
     "last_updated": "ISO-8601"
   },
   "phase": 0,
-  "phase_name": "string (requirements | design | build | test | deploy | done)",
+  "phase_name": "string (requirements | design | build | test | deploy | wrap | done)",
   "available_tools": {
     "mcps": { "figma": false, "github": false, "...": "..." },
     "clis":  { "gh": false, "docker": true, "...": "..." }
@@ -31,7 +31,8 @@ The orchestrator writes this file at the project root on every ship skill entry.
     "design":       "figma-mcp | pencil | markdown",
     "build":        "github-mcp | gh-cli | manual",
     "test":         "playwright-mcp | playwright-cli | curl",
-    "deploy":       "github-actions | vercel-cli | manual"
+    "deploy":       "github-actions | vercel-cli | manual",
+    "wrap":         "ship-builtin | manual"
   },
   "artifacts": {
     "prd.md":          { "status": "draft|approved|missing", "path": "prd.md", "signed_off_at": "ISO-8601" },
@@ -42,14 +43,17 @@ The orchestrator writes this file at the project root on every ship skill entry.
     "pr_url":          { "status": "...", "url": "..." },
     "test-report.md":  { "status": "...", "path": "..." },
     "deploy_url":      { "status": "...", "url": "..." },
-    "monitor_url":     { "status": "...", "url": "..." }
+    "monitor_url":     { "status": "...", "url": "..." },
+    "README.md":       { "status": "...", "path": "README.md", "signed_off_at": "..." },
+    "Makefile":        { "status": "...", "path": "Makefile",  "signed_off_at": "..." }
   },
   "pending_gates": [
     "phase 1: success metrics defined",
     "phase 2: token system decided",
     "phase 3: tsc passes + e2e smoke green",
     "phase 4: visual regression signed off",
-    "phase 5: rollback path verified"
+    "phase 5: rollback path verified",
+    "phase 6: README + Makefile present and self-consistent"
   ],
   "gaps": [
     "Linear MCP absent — issues tracked in prd.md",
@@ -68,8 +72,8 @@ The orchestrator writes this file at the project root on every ship skill entry.
 
 | Field | Rule |
 |-------|------|
-| `phase` | Integer 0–5. 0 = not started, 5 = deployed. |
-| `phase_name` | String label for the current phase. |
+| `phase` | Integer 0–6. 0 = not started, 5 = deployed, 6 = wrapped up. |
+| `phase_name` | String label for the current phase. `done` requires `phase == 6` and `README.md` + `Makefile` both `approved`. |
 | `available_tools` | Mirror of `detect-tools.sh` output. Re-run on every entry. |
 | `paths_taken` | Record which path (MCP vs fallback) was actually used per phase, not what was available. |
 | `artifacts[].status` | `missing` → `draft` → `approved`. Only `approved` counts as a passed gate. |
@@ -85,7 +89,7 @@ The orchestrator writes this file at the project root on every ship skill entry.
 2. **Detection**: re-run `detect-tools.sh`, compare with `available_tools`. New tools → log to `gaps` removal. Lost tools → log to `gaps` addition.
 3. **Gate enforcement**: at the end of every phase, scan `artifacts` for the required keys. Any with `status != approved` → refuse to advance. Use `AskUserQuestion` to force an explicit "approve / extend / skip" decision.
 4. **Phase advance**: bump `phase` + `phase_name`, clear `pending_gates`, leave everything else intact for audit.
-5. **Done**: when `phase == 5` and `artifacts.deploy_url.status == approved`, set `phase_name = "done"`. Do not delete the file — keep it as the project's release record.
+5. **Done**: when `phase == 6` and `artifacts["README.md"].status == approved` and `artifacts["Makefile"].status == approved`, set `phase_name = "done"`. Do not delete the file — keep it as the project's release record.
 
 ## Manual override (use sparingly)
 
