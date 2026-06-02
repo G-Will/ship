@@ -10,5 +10,8 @@
 .env
 .env.local
 
+.claude/settings.local.json
+.claude/settings.json
+
 # ship 跑完留在目标项目的临时文件(本仓库用不到,保留以防误用)
 # .ship-state.json — phase 0 时由 orchestrator 写入,不要 gitignore,这是审计日志

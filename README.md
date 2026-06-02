@@ -21,14 +21,14 @@
 
 ## 6 个阶段
 
-| # | 阶段 | 主要产物 | 关键问题 |
-|---|------|---------|---------|
-| 1 | **Requirements** | `prd.md` | 谁痛、痛在哪、成功的标准是什么 |
-| 2 | **Design** | `design-spec.md` + `.pen` | Token 定了吗？空状态/错误状态画了吗？ |
-| 3 | **Build** | `architecture.md` + PR URL | 架构 doc 和代码是同 PR 吗？类型检查过吗？ |
-| 4 | **Test** | `test-report.md` | 单元 + e2e + 视觉 + API 都过吗？有 waiver 吗？ |
-| 5 | **Deploy** | deploy URL + monitor URL | 回滚**真的**练过一次吗？监控是有人看的吗？ |
-| 6 | **Wrap-up** | `README.md` + `Makefile` | 下一个人打开项目，5 分钟能上手吗？ |
+| #   | 阶段             | 主要产物                   | 关键问题                                       |
+| --- | ---------------- | -------------------------- | ---------------------------------------------- |
+| 1   | **Requirements** | `prd.md`                   | 谁痛、痛在哪、成功的标准是什么                 |
+| 2   | **Design**       | `design-spec.md` + `.pen`  | Token 定了吗？空状态/错误状态画了吗？          |
+| 3   | **Build**        | `architecture.md` + PR URL | 架构 doc 和代码是同 PR 吗？类型检查过吗？      |
+| 4   | **Test**         | `test-report.md`           | 单元 + e2e + 视觉 + API 都过吗？有 waiver 吗？ |
+| 5   | **Deploy**       | deploy URL + monitor URL   | 回滚**真的**练过一次吗？监控是有人看的吗？     |
+| 6   | **Wrap-up**      | `README.md` + `Makefile`   | 下一个人打开项目，5 分钟能上手吗？             |
 
 每阶段的详细 playbook 在 `references/0X-*.md`。
 
@@ -40,16 +40,16 @@
 
 ```bash
 # 装到所有 agent（claude-code / codex / opencode 等）
-npx skills add G-Will/ship-skill
+npx skills add G-Will/ship
 
 # 只装到 Claude Code
-npx skills add G-Will/ship-skill -a claude-code
+npx skills add G-Will/ship -a claude-code
 ```
 
 这是 [vercel-labs/skills](https://github.com/vercel-labs/skills) 的标准安装方式。安装完会自动：
 
 - 把 ship 软链到 `~/.claude/skills/ship`（或对应 agent 的 skills 目录）
-- 以后用 `npx skills update ship-skill` 拉最新
+- 以后用 `npx skills update ship` 拉最新
 
 ### 通过软链安装（开发用）
 
@@ -69,7 +69,7 @@ ln -sfn ../../.agents/skills/ship /Users/will/.claude/skills/ship
 
 ```bash
 # npx skills 装的
-npx skills remove ship-skill
+npx skills remove ship
 
 # 软链装的
 rm /Users/will/.agents/skills/ship /Users/will/.claude/skills/ship
@@ -149,16 +149,16 @@ ship/
 
 ship 是个**编排器**，不是单点工具。它不重复造轮子，而是调度：
 
-| 你想做 | 直接用 | ship 内部怎么调 |
-|--------|--------|----------------|
-| 出方案 / 评估方案 | `think` | phase 1 开头用 think 框定问题 |
-| 做页面 / 改样式 | `design` | phase 2 用 design 出视觉 |
-| 看代码 / 合并前 | `check` | phase 3 末尾、phase 5 release 后用 check |
-| 排查 / 报错 | `hunt` | phase 4 红了之后用 hunt 找根因 |
-| 研究 / 深入学习 | `learn` | phase 1 用 learn 调研同类产品 |
-| 长文档 / runbook | `kami` | phase 3 用 kami 写 architecture.md |
-| 改稿 / 去 AI 味 | `write` | phase 1 末尾用 write 润色 PRD |
-| 简化代码 | `simplify` | phase 3 build 完用 simplify 收尾 |
+| 你想做            | 直接用     | ship 内部怎么调                          |
+| ----------------- | ---------- | ---------------------------------------- |
+| 出方案 / 评估方案 | `think`    | phase 1 开头用 think 框定问题            |
+| 做页面 / 改样式   | `design`   | phase 2 用 design 出视觉                 |
+| 看代码 / 合并前   | `check`    | phase 3 末尾、phase 5 release 后用 check |
+| 排查 / 报错       | `hunt`     | phase 4 红了之后用 hunt 找根因           |
+| 研究 / 深入学习   | `learn`    | phase 1 用 learn 调研同类产品            |
+| 长文档 / runbook  | `kami`     | phase 3 用 kami 写 architecture.md       |
+| 改稿 / 去 AI 味   | `write`    | phase 1 末尾用 write 润色 PRD            |
+| 简化代码          | `simplify` | phase 3 build 完用 simplify 收尾         |
 
 如果你只需要单点能力（比如只要 review），直接调对应的 skill 就行。**ship 是给"从 0 到 1"的多阶段工作流的。**
 
